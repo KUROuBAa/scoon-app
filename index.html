@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Scoon — One Front Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b0b0c; --panel:#0d0f12; --fg:#f2f2f2; --muted:#9aa0a6; --line:#1d1f22;
+      --accent:#e23a3a; --accent-eco:#2bb673; --accent-reg:#c8a24a; --chip:#15171c;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f8fa; --panel:#ffffff; --fg:#0b0c0e; --muted:#5c6470; --line:#e7e9ee;
+        --accent:#b41414; --accent-eco:#128a57; --accent-reg:#8f7426; --chip:#f1f3f6;
+      }
+    }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--fg);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; line-height:1.6; }
+    .wrap { max-width:760px; margin:0 auto; padding:28px 16px 96px; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+    .logo { width:28px; height:28px; border-radius:50%; background: radial-gradient(circle at 30% 30%, #ff6b6b, #a81818 60%, #3a0a0a 100%); box-shadow:0 0 10px rgba(226,58,58,.28); }
+    h1 { font-size:18px; font-weight:600; margin:0; letter-spacing:.2px; }
+    .sub { color:var(--muted); font-size:12px; margin:4px 0 18px; }
+    .divider { height:1px; background:var(--line); margin:10px 0 22px; }
+
+    .section-chip { display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--muted); background:var(--chip); border:1px solid var(--line); }
+    .dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+    .dot.pol { background:var(--accent); }
+    .dot.eco { background:var(--accent-eco); }
+    .dot.reg { background:var(--accent-reg); }
+
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 16px; }
+    .stack { display:grid; gap:16px; }
+    .article { border-left:3px solid transparent; padding-left:12px; }
+    .article.pol { border-color: var(--accent); }
+    .article.eco { border-color: var(--accent-eco); }
+    .headline { font-size:18px; font-weight:600; margin:2px 0 6px; }
+    .body { font-size:15px; color: color-mix(in srgb, var(--fg) 88%, transparent); }
+    .meta { color:var(--muted); font-size:12px; margin-top:8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    button.concern { all: unset; cursor: pointer; padding:6px 10px; border:1px solid var(--line); border-radius:999px; font-size:12px; color:var(--fg); background:transparent; }
+    button.concern:hover { background: color-mix(in srgb, var(--panel) 70%, var(--fg) 2%); }
+
+    .region-title { font-weight:700; margin:0 0 6px; font-size:16px; }
+    .one-line { margin:6px 0; font-size:14px; display:flex; gap:8px; align-items:center; }
+    .flag { font-size:16px; }
+    .hint { color:var(--muted); font-size:12px; margin-top:4px; }
+    .globe svg { width:100%; height:auto; display:block; }
+    .dot-globe { fill:#ffd166; opacity:.78; }
+    .legend { color:var(--muted); font-size:12px; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header aria-label="Scoon masthead">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>Scoon</h1>
+    </header>
+    <div class="sub" id="dateline">Loading…</div>
+
+    <!-- MAIN -->
+    <div class="section-chip" aria-hidden="true">
+      <span class="dot pol"></span><span id="chip-main">MAIN — POLITICS & ECONOMY</span>
+    </div>
+    <div class="panel stack" style="margin-top:12px; margin-bottom:18px;" id="main-panel">
+      <!-- Articles will mount here -->
+    </div>
+
+    <!-- REGION SLICE -->
+    <div class="section-chip" aria-hidden="true">
+      <span class="dot reg"></span><span id="chip-region">REGION SLICE — DAILY ROTATION</span>
+    </div>
+    <div class="panel" style="margin-top:12px;">
+      <p class="region-title" id="region-title"></p>
+      <div id="region-lines"></div>
+      <div class="hint">Up to 5 one-liners. Empty slots are intentionally left blank.</div>
+    </div>
+
+    <!-- LIGHTS -->
+    <div class="panel" style="margin-top:18px;">
+      <div class="section-chip" aria-hidden="true">
+        <span id="chip-light">Today’s Light (UTC)</span>
+      </div>
+      <div class="globe" style="margin-top:10px;">
+        <svg viewBox="0 0 800 400" role="img" aria-label="World, today's lights">
+          <rect width="800" height="400" fill="transparent" rx="10" />
+          <image href="./assets/world-outline.png"
+       x="0" y="0" width="800" height="400"
+       preserveAspectRatio="none" opacity="0.22"/>
+          <g id="globe-dots"></g>
+
+          <g stroke="var(--line)" stroke-width="0.6">
+            <line x1="0" y1="200" x2="800" y2="200"/>
+            <line x1="400" y1="0" x2="400" y2="400"/>
+          </g>
+        </svg>
+        <div class="legend" id="globe-legend">People who opened Scoon today (UTC): —</div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+    <footer class="sub">
+      00:00 UTC updates. One page. No notifications. Same edition for everyone.
+      <br />A quiet “Support” button may appear here in the future.
+    </footer>
+  </div>
+
+  <script type="module">
+    import { CAPITALS } from "./js/capitals.js";
+    import { UI_TEXTS, detectLang } from "./js/lang.js";
+
+    // ---------- Lang helpers ----------
+    const LANG = detectLang();
+    const T = UI_TEXTS[LANG] || UI_TEXTS.en;
+
+    // Replace chip labels
+    document.getElementById('chip-main').textContent = T.main_chip;
+    document.getElementById('chip-region').textContent = T.region_chip;
+    document.getElementById('chip-light').textContent = T.light_chip;
+
+    // ---------- Date helpers ----------
+    function utcISODateFromQueryOrToday() {
+      const u = new URL(window.location.href);
+      const qd = u.searchParams.get("date");
+      if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) return qd;
+      const d = new Date();
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth()+1).padStart(2,'0');
+      const day = String(d.getUTCDate()).padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    }
+    const EDITION_DATE = utcISODateFromQueryOrToday();
+    document.getElementById('dateline').textContent =
+      `${T.edition_prefix} ${EDITION_DATE} ${T.updates_suffix}`;
+
+    // ---------- Storage (concerns) ----------
+    const STORAGE_KEY = 'scoon-concern';
+    const DAY_KEY = 'scoon-day';
+    function loadConcern() {
+      const prev = localStorage.getItem(DAY_KEY);
+      if (prev !== EDITION_DATE) {
+        localStorage.setItem(DAY_KEY, EDITION_DATE);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({}));
+        return {};
+      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+      catch { return {}; }
+    }
+    function saveConcern(c) { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); }
+    const concern = loadConcern();
+
+    // ---------- Render helpers ----------
+    function createArticle(kind, text, key) {
+      const article = document.createElement('article');
+      article.className = `article ${kind}`;
+      const h = document.createElement('div');
+      h.className = 'headline';
+      h.textContent = text.split('  ')[0]; // headline: first sentence (粗め)
+      const b = document.createElement('div');
+      b.className = 'body';
+      b.textContent = text; // full text (短文2文前提)
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      const btn = document.createElement('button');
+      btn.className = 'concern';
+      btn.textContent = `${T.interested} `;
+      const span = document.createElement('span');
+      span.className = 'count';
+      span.id = `c-${key}`;
+      span.textContent = concern[key] || 0;
+      btn.addEventListener('click', () => {
+        concern[key] = (concern[key] || 0) + 1;
+        saveConcern(concern);
+        span.textContent = concern[key];
+      });
+      btn.appendChild(span);
+      meta.appendChild(btn);
+
+      article.appendChild(h);
+      article.appendChild(b);
+      article.appendChild(meta);
+      return article;
+    }
+
+    function lonToX(lon){ return (lon + 180) * (800 / 360); }
+    function latToY(lat){ return (90 - lat) * (400 / 180); }
+
+
+    function renderGlobeFromCounts(countryCounts) {
+      const g = document.getElementById('globe-dots');
+      g.innerHTML = '';
+      const vals = Object.values(countryCounts);
+      const min = Math.min(...vals, 1), max = Math.max(...vals, 1);
+      const scale = v => 2.5 + (Math.sqrt(v) - Math.sqrt(min)) / (Math.sqrt(max)-Math.sqrt(min) || 1) * (8 - 2.5);
+
+      let total = 0;
+      for (const [cc, cnt] of Object.entries(countryCounts)) {
+        total += cnt;
+        const cap = CAPITALS[cc];
+        if (!cap) continue;
+        const cx = lonToX(cap.lon), cy = latToY(cap.lat);
+        const c = document.createElementNS("http://www.w3.org/2000/svg", 'circle');
+        c.setAttribute('cx', cx.toFixed(1));
+        c.setAttribute('cy', cy.toFixed(1));
+        c.setAttribute('r', scale(cnt).toFixed(1));
+        c.setAttribute('class', 'dot-globe');
+        g.appendChild(c);
+      }
+      document.getElementById('globe-legend').textContent = `${T.legend_prefix} ${total.toLocaleString()}`;
+    }
+
+    function pickRegionByUTCWeekday(){
+      const w = new Date(EDITION_DATE + "T00:00:00Z").getUTCDay(); // 固定日付で曜日決定
+      const map = [
+        'Oceania',                     // Sun (0)
+        'North America',              // Mon (1)
+        'Europe',                     // Tue (2)
+        'East & Southeast Asia',      // Wed (3)
+        'Africa',                     // Thu (4)
+        'Middle East & Central Asia', // Fri (5)
+        'South America'               // Sat (6)
+      ];
+      return map[w];
+    }
+
+    // ---------- Data fetch ----------
+    async function fetchJSON(path) {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(`Failed to fetch ${path}`);
+      return await res.json();
+    }
+
+    async function mount() {
+      // Load edition content
+      let content;
+      try {
+        content = await fetchJSON(`/data/${EDITION_DATE}.json`);
+      } catch {
+        // fallback to sample
+        content = await fetchJSON(`/data/sample.json`);
+      }
+
+      // Render main (politics + economy)
+      const main = document.getElementById('main-panel');
+      main.innerHTML = '';
+      const langOrder = [LANG, 'en']; // UI公開言語 or EN fallback
+      const pick = (obj) => {
+        for (const l of langOrder) if (obj[l]) return obj[l];
+        return obj['en'] || '';
+      };
+
+      (content.politics || []).slice(0,3).forEach((item, idx) => {
+        const text = pick(item);
+        const key = `pol-${idx}`;
+        main.appendChild(createArticle('pol', text, key));
+      });
+      (content.economy || []).slice(0,3).forEach((item, idx) => {
+        const text = pick(item);
+        const key = `eco-${idx}`;
+        main.appendChild(createArticle('eco', text, key));
+      });
+
+      // Render region slice
+      const regionName = content.region?.name || pickRegionByUTCWeekday();
+      document.getElementById('region-title').textContent = regionName;
+      const lines = content.region?.lines || [];
+      const rbox = document.getElementById('region-lines');
+      rbox.innerHTML = '';
+      lines.slice(0,5).forEach((line, idx) => {
+        const row = document.createElement('div');
+        row.className = 'one-line';
+        const flag = document.createElement('span');
+        flag.className = 'flag';
+        flag.textContent = line.flag || '•';
+        const txt = document.createElement('span');
+        txt.textContent = pick(line);
+        row.appendChild(flag);
+        row.appendChild(txt);
+        rbox.appendChild(row);
+      });
+
+      // Lights
+      try {
+        const lights = await fetchJSON(`/data/lights-${EDITION_DATE}.json`);
+        renderGlobeFromCounts(lights.countries || {});
+      } catch {
+        renderGlobeFromCounts({ JP:128, US:542, GB:96, IN:310, AU:48, FR:120, DE:140 });
+      }
+    }
+
+    mount();
+  </script>
+</body>
+</html>

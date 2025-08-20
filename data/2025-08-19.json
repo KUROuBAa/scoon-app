@@ -1,0 +1,69 @@
+{
+  "date": "2025-08-19",
+  "politics": [
+    {
+      "en": "The U.S. president signaled security assurances for Ukraine. European governments discussed coordinated support.",
+      "zh": "美国总统对乌克兰释放安全保障信号。欧洲各国政府就协同支援进行讨论。",
+      "es": "El presidente de Estados Unidos señaló garantías de seguridad para Ucrania. Los gobiernos europeos debatieron un apoyo coordinado.",
+      "ja": "米大統領はウクライナへの安全保障上の保証に言及した。欧州各国は協調支援を協議した。"
+    },
+    {
+      "en": "The U.S. government intensified its policy stance toward China while opening talks to improve ties with India.",
+      "zh": "美国政府在强化对华政策的同时，启动与印度改善关系的对话。",
+      "es": "El gobierno de Estados Unidos endureció su postura hacia China mientras abrió conversaciones para mejorar los vínculos con la India.",
+      "ja": "米政府は対中方針を強めつつ、インドとの関係改善に向けた対話を開始した。"
+    },
+    {
+      "en": "The European Union held talks at the White House to explore a security arrangement similar to the NATO framework.",
+      "zh": "欧盟在白宫举行会谈，探讨与北约框架类似的安全安排。",
+      "es": "La Unión Europea mantuvo conversaciones en la Casa Blanca para explorar un arreglo de seguridad similar al marco de la OTAN.",
+      "ja": "欧州連合はホワイトハウスで協議し、NATOに類似する安全保障枠組みを検討した。"
+    }
+  ],
+  "economy": [
+    {
+      "en": "The U.S. dollar firmed slightly as investors focused on the interest-rate path. S&P maintained the United States’ sovereign rating.",
+      "zh": "受投资者关注利率路径影响，美元小幅走强。标普维持美国主权评级不变。",
+      "es": "El dólar estadounidense se fortaleció levemente mientras los inversores se enfocaron en la senda de tasas. S&P mantuvo la calificación soberana de Estados Unidos.",
+      "ja": "投資家の金利見通しへの関心を背景に、米ドルは小幅に堅調となった。S&Pは米国のソブリン格付けを維持した。"
+    },
+    {
+      "en": "Thirty-year U.S. Treasury yields remained elevated, with attention on Federal Reserve policy ahead of Jackson Hole.",
+      "zh": "30年期美国国债收益率维持在高位，市场在杰克逊霍尔会议前关注美联储政策。",
+      "es": "Los rendimientos de los bonos del Tesoro estadounidense a 30 años se mantuvieron elevados; el foco está en la política de la Reserva Federal antes de Jackson Hole.",
+      "ja": "30年米国債利回りは高止まりのまま。ジャクソンホールを前に、FRBの政策に注目が集まった。"
+    },
+    {
+      "en": "The spread between Italian and French government bond yields narrowed, signaling a shift in perceived fiscal risk within Europe.",
+      "zh": "意大利与法国国债收益率利差收窄，显示欧洲内部对财政风险的看法出现变化。",
+      "es": "Se redujo el diferencial entre los rendimientos de los bonos soberanos de Italia y Francia, lo que apunta a un cambio en la percepción del riesgo fiscal en Europa.",
+      "ja": "イタリアとフランスの国債利回りスプレッドが縮小し、欧州内の財政リスク認識に変化の兆しがみられる。"
+    }
+  ],
+  "region": {
+    "name": "Europe",
+    "lines": [
+      {
+        "flag": "🇩🇪",
+        "en": "Germany: national rail strike disrupted transport.",
+        "zh": "德国：全国铁路罢工扰乱交通。",
+        "es": "Alemania: una huelga ferroviaria nacional afectó el transporte.",
+        "ja": "ドイツ：全国鉄道ストで交通が混乱。"
+      },
+      {
+        "flag": "🇫🇷",
+        "en": "France: regulated electricity tariffs rose by 2%.",
+        "zh": "法国：受监管的电价上调2%。",
+        "es": "Francia: las tarifas eléctricas reguladas subieron un 2%.",
+        "ja": "フランス：規制電気料金が2%引き上げ。"
+      },
+      {
+        "flag": "🇵🇱",
+        "en": "Poland: parliament advanced a constitutional bill.",
+        "zh": "波兰：议会推进宪法修正法案。",
+        "es": "Polonia: el parlamento avanzó un proyecto constitucional.",
+        "ja": "ポーランド：議会が憲法改正案を前進。"
+      }
+    ]
+  }
+}
